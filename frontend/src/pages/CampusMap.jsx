@@ -5,6 +5,7 @@ import { CAMPUS_MAP_DATA } from '../config/mapData';
 import SatelliteMapView from '../components/map/SatelliteMapView';
 import LiveNavigationDrawer from '../components/map/LiveNavigationDrawer';
 import TranslateText from '../components/common/TranslateText';
+import { showToast } from '../utils/toast';
 
 // Multi-line SVG Text helper to fix text overlaps & overflows on all devices
 const renderMultiLineText = (name, centerX, centerY, w, h, styleText, fontSize) => {
@@ -111,7 +112,10 @@ const CampusMap = () => {
           }
         }
       })
-      .catch(err => console.error('Failed to load database locations:', err));
+      .catch(err => {
+        console.error('Failed to load database locations:', err);
+        showToast('Using offline campus map locations. Some live updates may be unavailable.', 'warning');
+      });
 
     fetch('/api/routing/graph')
       .then(r => r.json())
@@ -120,7 +124,10 @@ const CampusMap = () => {
           setRoutingGraph(data);
         }
       })
-      .catch(err => console.error('Failed to load campus routing graph:', err));
+      .catch(err => {
+        console.error('Failed to load campus routing graph:', err);
+        showToast('Could not load live walking paths. Check your connection and try again.', 'warning');
+      });
   }, []);
 
   // View Mode Switcher: Default 'satellite' (Satellite View FIRST) | 'layout' (2D Layout SECOND)

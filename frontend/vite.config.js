@@ -6,8 +6,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': 'http://localhost:5000',
-      '/auth': 'http://localhost:5000'
+      '/api': process.env.VITE_API_TARGET || 'http://127.0.0.1:5000',
+      '/auth': process.env.VITE_API_TARGET || 'http://127.0.0.1:5000'
     }
   },
   optimizeDeps: {

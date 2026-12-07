@@ -13,15 +13,22 @@ node_modules/
 # Build directories
 dist/
 build/
+target/
 .next/
 out/
 
 # Environment files
 .env
+.env.*
+!.env.example
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Maven / Java / Uploads
+backend_java/uploads/
+backend_java/.mvn/wrapper/maven-wrapper.jar
 
 # IDE and Editor files
 .vscode/

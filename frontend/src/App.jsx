@@ -21,6 +21,8 @@ const AdminAIReports = React.lazy(() => import('./pages/admin/AdminAIReports'));
 const AdminReviews = React.lazy(() => import('./pages/admin/AdminReviews'));
 const AdminContactRequests = React.lazy(() => import('./pages/admin/AdminContactRequests'));
 import BrandedSplashLoader from './components/common/BrandedSplashLoader';
+import ErrorBoundary from './components/common/ErrorBoundary';
+import GlobalToastHost from './components/common/GlobalToastHost';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './layouts/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -162,11 +164,16 @@ function AppContent() {
 
 function App() {
   return (
-    <AppProvider>
-      <ThemeProvider>
-        <AppContent />
-      </ThemeProvider>
-    </AppProvider>
+    <ErrorBoundary>
+      <AppProvider>
+        <ThemeProvider>
+          <GlobalToastHost />
+          <ErrorBoundary>
+            <AppContent />
+          </ErrorBoundary>
+        </ThemeProvider>
+      </AppProvider>
+    </ErrorBoundary>
   );
 }
 

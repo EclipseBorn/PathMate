@@ -1,5 +1,15 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { LOCALIZATION_DICTS } from '../utils/localization';
+import { showToast } from '../utils/toast';
+
+const safeJsonParse = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+};
 
 const AppContext = createContext();
 
@@ -15,8 +25,7 @@ export const AppProvider = ({ children }) => {
   const [onboarded, setOnboarded] = useState(false);
 
   const [studentData, setStudentData] = useState(() => {
-    const savedUser = localStorage.getItem('pm_user');
-    const u = savedUser ? JSON.parse(savedUser) : null;
+    const u = safeJsonParse('pm_user', null);
     return {
       name: u?.full_name || u?.name || '',
       department: u?.department || '',
@@ -34,46 +43,22 @@ export const AppProvider = ({ children }) => {
     return localStorage.getItem('pm_lang') || 'en';
   });
 
-  const [completedChecklist, setCompletedChecklist] = useState(() => {
-    const data = localStorage.getItem('pm_checklist');
-    return data ? JSON.parse(data) : [];
-  });
+  const [completedChecklist, setCompletedChecklist] = useState(() => safeJsonParse('pm_checklist', []));
 
-  const [customChecklist, setCustomChecklist] = useState(() => {
-    const data = localStorage.getItem('pm_custom_checklist');
-    return data ? JSON.parse(data) : [];
-  });
+  const [customChecklist, setCustomChecklist] = useState(() => safeJsonParse('pm_custom_checklist', []));
 
-  const [connectedRoommates, setConnectedRoommates] = useState(() => {
-    const data = localStorage.getItem('pm_connected_roommates');
-    return data ? JSON.parse(data) : [];
-  });
+  const [connectedRoommates, setConnectedRoommates] = useState(() => safeJsonParse('pm_connected_roommates', []));
 
-  const [roommateRequests, setRoommateRequests] = useState(() => {
-    const data = localStorage.getItem('pm_roommate_requests');
-    return data ? JSON.parse(data) : [];
-  });
+  const [roommateRequests, setRoommateRequests] = useState(() => safeJsonParse('pm_roommate_requests', []));
 
-  const [optedInClubs, setOptedInClubs] = useState(() => {
-    const data = localStorage.getItem('pm_opted_in_clubs');
-    return data ? JSON.parse(data) : [];
-  });
+  const [optedInClubs, setOptedInClubs] = useState(() => safeJsonParse('pm_opted_in_clubs', []));
 
   // ── DB-backed state: notice reads, bookmarks, fresher checklist ────────────
-  const [dbReadNotices, setDbReadNotices] = useState(() => {
-    const data = localStorage.getItem('pm_read_notices');
-    return data ? JSON.parse(data) : [];
-  });
+  const [dbReadNotices, setDbReadNotices] = useState(() => safeJsonParse('pm_read_notices', []));
 
-  const [dbBookmarkedNotices, setDbBookmarkedNotices] = useState(() => {
-    const data = localStorage.getItem('pm_bookmarked_notices');
-    return data ? JSON.parse(data) : [];
-  });
+  const [dbBookmarkedNotices, setDbBookmarkedNotices] = useState(() => safeJsonParse('pm_bookmarked_notices', []));
 
-  const [dbFresherChecklist, setDbFresherChecklist] = useState(() => {
-    const data = localStorage.getItem('pm_fresher_checklist');
-    return data ? JSON.parse(data) : {};
-  });
+  const [dbFresherChecklist, setDbFresherChecklist] = useState(() => safeJsonParse('pm_fresher_checklist', {}));
 
   const [notifications, setNotifications] = useState([]);
 

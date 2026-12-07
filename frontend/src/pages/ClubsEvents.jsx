@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../contexts/AppContext';
 import MatchCard from '../components/matches/MatchCard';
 import EmptyState from '../components/common/EmptyState';
+import ErrorBanner from '../components/common/ErrorBanner';
 import ToastSnackbar from '../components/common/ToastSnackbar';
 import { Sparkles, RefreshCw, Search } from 'lucide-react';
 
@@ -120,6 +121,15 @@ const ClubsEvents = () => {
           )}
         </div>
       </div>
+
+      {errorMsg && (
+        <ErrorBanner
+          title="Unable to refresh directory"
+          message={errorMsg}
+          onRetry={handleRefresh}
+          onDismiss={() => setErrorMsg(null)}
+        />
+      )}
 
       {/* Honest Error State Banner */}
       {errorMsg && (

@@ -3,8 +3,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express.js" />
+  <img src="https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21" />
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
 </p>
@@ -53,8 +53,8 @@ Instead of searching across multiple sources, students can use PathMate to navig
 |---|---|
 | React.js | Interactive frontend |
 | Tailwind CSS | Responsive UI styling |
-| Node.js | Backend JavaScript runtime |
-| Express.js | Backend services and REST APIs |
+| Java 21 LTS | Backend runtime |
+| Spring Boot 3.4 | Backend services, Spring Security, & REST APIs |
 | PostgreSQL | Relational data storage |
 | Firebase | Supporting application integration |
 | Gemini API | AI-powered campus assistance |
@@ -69,7 +69,8 @@ Instead of searching across multiple sources, students can use PathMate to navig
               + Tailwind CSS
                      |
                      v
-             Express.js REST API
+             Spring Boot REST API
+             (Java 21 + Spring Security)
                      |
              +-------+-------+
              |               |
@@ -97,18 +98,25 @@ To run the project locally:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/theoudar03/PathMate.git
+   git clone https://github.com/EclipseBorn/PathMate.git
    cd PathMate
    ```
 
-2. **Install dependencies**  
-   Check the repository structure and install dependencies in the relevant frontend and backend directories using `npm install`.
+2. **Configure environment variables**  
+   Set up the required database connection (`DATABASE_URL`), JWT secret, Gemini API key, and SMTP settings in `backend_java/.env` (see `backend_java/.env.example`). Keep secret keys out of source control.
 
-3. **Configure environment variables**  
-   Set up the required database connection, Firebase configuration, Gemini API key, and any other environment variables used by the application. Keep secret keys out of source control.
+3. **Start the Java Spring Boot backend (`backend_java/`)**
+   ```bash
+   cd backend_java
+   ./mvnw spring-boot:run   # On Windows: .\mvnw.cmd spring-boot:run
+   ```
 
-4. **Start the application**  
-   Use the development scripts defined in the respective `package.json` files to start the frontend and backend services.
+4. **Install dependencies & start the frontend (`frontend/`)**
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
 
 > **Note:** Exact directory names, environment variable names, and run commands should match the current repository implementation.
 

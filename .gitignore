@@ -26,6 +26,10 @@ out/
 .env.test.local
 .env.production.local
 
+# Legacy JS backend (kept locally, excluded from GitHub)
+backend_js/
+backend/
+
 # Maven / Java / Uploads
 backend_java/uploads/
 backend_java/.mvn/wrapper/maven-wrapper.jar

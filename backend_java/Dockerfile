@@ -12,4 +12,4 @@ FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /app/target/pathmate-backend-1.0.0.jar app.jar
 EXPOSE 5000
-ENTRYPOINT ["java", "-Dserver.port=${PORT:-5000}", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-Djava.net.preferIPv4Stack=true", "-Dserver.port=${PORT:-5000}", "-jar", "app.jar"]
